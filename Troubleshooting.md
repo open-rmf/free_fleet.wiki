@@ -34,6 +34,10 @@ Make sure the versions between the `eclipse-zenoh` in `pip`, `zenoh-bridge-ros2d
 
 This is most likely due to the `rest-http-port` which uses port 8000 by default, and might cause a conflict with other systems, for example `rmf-web`'s API server. Run `zenohd --rest-http-port 8001` to change it to 8001 or anything else.
 
+## Cancelling an RMF task does not cancel the Free Fleet perform action
+
+This is by-design, as custom actions are often interacting with other systems or humans, and therefore the only safe way for an action to be properly terminated, would be an intervention, or waiting until the action times out, completes or fails, reporting the result back to RMF before RMF cancels the ongoing task.
+
 ## Can't find the troubleshooting steps you need?
 
 This list is by no means exhaustive. Please also check past or [existing issues on this repository](https://github.com/open-rmf/free_fleet/issues), or any discussions on the main [RMF discussion page](https://github.com/open-rmf/rmf/discussions).
